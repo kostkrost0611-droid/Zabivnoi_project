@@ -3,7 +3,9 @@ import sqlalchemy
 from sqlalchemy import orm
 from .db_session import SqlAchemyBase
 
-class Jobs(SqlAlchemyBase):
+
+
+class Jobs(SqlAchemyBase):
     __tablename__ = 'jobs'
     id = sqlalchemy.Column(sqlalchemy.Integer, primary_key=True, autoincrement=True)
     team_leader = sqlalchemy.Column(sqlalchemy.Integer, sqlalchemy.ForeignKey("users.id"))
