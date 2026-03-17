@@ -1,12 +1,13 @@
 import datetime
 import sqlalchemy
+from sqlalchemy_serializer import SerializerMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db_session import SqlAlchemyBase
 from sqlalchemy import orm
 
 
-class User(SqlAlchemyBase):
+class User(SqlAlchemyBase, SerializerMixin):
     def set_password(self, password):
         self.hashed_password = generate_password_hash(password)
 

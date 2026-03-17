@@ -1,7 +1,9 @@
-from flask import Flask, render_template, redirect
+from flask import Flask, render_template, redirect, make_response, jsonify
+
+import news_api
 from data import db_session
 from data.news import News
-from data.user import RegisterForm
+from data.user import RegisterForm, LoginForm
 from data.users import User
 
 app = Flask(__name__)
@@ -38,6 +40,8 @@ def reqister():
         return redirect('/login')
     return render_template('register.html', title='Регистрация', form=form)
 
+
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     form = LoginForm()
@@ -54,3 +58,23 @@ def main():
 if __name__ == '__main__':
     main()
 
+'''
+@blueprint.route('/api/jobs', methods=['GET', 'POST'])
+def create_jobs():
+    if not request.json:
+        return make_response(jsonify({'error': 'Empty request'}), 400)
+    elif not all(key in request.json for key in
+                 ['team_leader', 'job', 'work_size', 'collaborators', 'is_finished']):
+        return make_response(jsonify({'error': 'Bad request'}), 400)
+    db_sess = db_session.create_session()
+    news = News(
+        team_leader=request.json[' team_leader'],
+        job=request.json['job'],
+        work_size= request.json['work_size'],
+        collaborators=request.json['collaborators'],
+        is_finished=request.json['is_finished']
+    )
+    db_sess.add(jobs)
+    db_sess.commit()
+    return jsonify({'id': jobs.id})
+    '''
